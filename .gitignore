@@ -1,0 +1,22 @@
+# Keil 个人配置
+*.uvguix.*
+*.uvguix
+*.uvoptx
+
+# 编译输出
+MDK-ARM/Objects/
+MDK-ARM/Listings/
+MDK-ARM/DebugConfig/
+*.o
+*.d
+*.crf
+*.axf
+*.hex
+*.bin
+*.lst
+*.map
+*.build_log.htm
+*.lnp
+
+# CubeMX 临时
+*.ioc.bak
