@@ -1,0 +1,27 @@
+--cpu Cortex-M3
+"project_lamp_test_1\startup_stm32f103xb.o"
+"project_lamp_test_1\main.o"
+"project_lamp_test_1\stm32f1xx_it.o"
+"project_lamp_test_1\stm32f1xx_hal_msp.o"
+"project_lamp_test_1\stm32f1xx_hal_gpio_ex.o"
+"project_lamp_test_1\stm32f1xx_hal_tim.o"
+"project_lamp_test_1\stm32f1xx_hal_tim_ex.o"
+"project_lamp_test_1\stm32f1xx_hal.o"
+"project_lamp_test_1\stm32f1xx_hal_rcc.o"
+"project_lamp_test_1\stm32f1xx_hal_rcc_ex.o"
+"project_lamp_test_1\stm32f1xx_hal_gpio.o"
+"project_lamp_test_1\stm32f1xx_hal_dma.o"
+"project_lamp_test_1\stm32f1xx_hal_cortex.o"
+"project_lamp_test_1\stm32f1xx_hal_pwr.o"
+"project_lamp_test_1\stm32f1xx_hal_flash.o"
+"project_lamp_test_1\stm32f1xx_hal_flash_ex.o"
+"project_lamp_test_1\stm32f1xx_hal_exti.o"
+"project_lamp_test_1\system_stm32f1xx.o"
+"project_lamp_test_1\led.o"
+"project_lamp_test_1\key.o"
+"project_lamp_test_1\flash.o"
+"project_lamp_test_1\ccr.o"
+--strict --scatter "Project_Lamp_test_1\Project_Lamp_test_1.sct"
+--summary_stderr --info summarysizes --map --load_addr_map_info --xref --callgraph --symbols
+--info sizes --info totals --info unused --info veneers
+--list "Project_Lamp_test_1.map" -o Project_Lamp_test_1\Project_Lamp_test_1.axf
