@@ -15,32 +15,31 @@ uint32_t channel_state ;
 
 void Light_Response(Light_general_t *a){
 	
-if (a->Light_state == OPEN){
+	if (a->Light_state == OPEN){
 
-	if(a->Light_mode == COLD ){
-	
-	HAL_TIM_PWM_Start (&htim3,TIM_CHANNEL_1 ) ;
-	__HAL_TIM_SET_COMPARE(&htim3, TIM_CHANNEL_2, 0);
-	channel_state = TIM_CHANNEL_1 ;
-	
+		if(a->Light_mode == COLD ){
+			__HAL_TIM_SET_COMPARE(&htim3, TIM_CHANNEL_2, 0);
+			channel_state = TIM_CHANNEL_1 ;
+		}
+		
+		else if(a->Light_mode == WARMTH ){
+			__HAL_TIM_SET_COMPARE(&htim3, TIM_CHANNEL_1, 0);	
+			channel_state = TIM_CHANNEL_2 ;		
+	   }
+		if(a->Light_level == 0){
+			a->Light_level =0;
+		}
+		else{		
+			a->Light_level-=1;
+		}
+		Light_level_shift(a);
 	}
 	
-	else if(a->Light_mode == WARMTH ){
-	
-	HAL_TIM_PWM_Start (&htim3,TIM_CHANNEL_2) ;
-	__HAL_TIM_SET_COMPARE(&htim3, TIM_CHANNEL_1, 0);
-	channel_state = TIM_CHANNEL_2 ;
-	
-}
-	Light_level_shift(a);
-}
 
-if(a->Light_state == CLOSE){
-	HAL_TIM_PWM_Stop (&htim3,TIM_CHANNEL_1) ;
-	HAL_TIM_PWM_Stop (&htim3,TIM_CHANNEL_2) ;
-	__HAL_TIM_SET_COMPARE(&htim3, TIM_CHANNEL_1, 0);
-    __HAL_TIM_SET_COMPARE(&htim3, TIM_CHANNEL_2, 0);
-}
+	if(a->Light_state == CLOSE){
+		__HAL_TIM_SET_COMPARE(&htim3, TIM_CHANNEL_1, 0);
+		__HAL_TIM_SET_COMPARE(&htim3, TIM_CHANNEL_2, 0);
+	}
 }
 	
 //灯开关状态转换
@@ -51,14 +50,14 @@ void Light_state_shift(Light_general_t *a){
 	{
 		a->Light_state = OPEN;
 		Light_Response(a);
-		Flash_SaveState(a->Light_state,a->Light_mode,a->Light_level);
+	
 	}
 	
 	//亮就灭
 	else {         
 		a->Light_state = CLOSE;
 		Light_Response (a);
-		Flash_SaveState(a->Light_state,a->Light_mode,a->Light_level);
+		
 		}
 
 }
@@ -69,41 +68,58 @@ void Light_mode_shift(Light_general_t *a){
 	if(a->Light_mode == COLD){
 		a->Light_mode = WARMTH;
 		Light_Response(a);
-		Flash_SaveState(a->Light_state,a->Light_mode,a->Light_level);
+		
 	}
-	else  
+	else{  
 		a->Light_mode = COLD;
 		Light_Response(a);
-		Flash_SaveState(a->Light_state,a->Light_mode,a->Light_level);
+		
+	}
 }
 
 
 //亮度档位转换函数
 
 void Light_level_shift (Light_general_t *a){
-switch(a->Light_level){
+	switch(a->Light_level){
+		case 0:
+			Duty = 0.25;
+			ccr_value_write(&htim3,channel_state ,Duty);
+			a->Light_level = 1;
+			Flash_SaveState(a->Light_state,a->Light_mode,a->Light_level);
+		break;
+
+		case 1:
+			Duty = 0.55;
+			ccr_value_write(&htim3,channel_state,Duty);
+			a->Light_level = 2;
+			Flash_SaveState(a->Light_state,a->Light_mode,a->Light_level);
+		break;
+
+		case 2:
+			Duty = 1.0;
+			ccr_value_write(&htim3,channel_state,Duty);
+			a->Light_level = 3;
+		    Flash_SaveState(a->Light_state,a->Light_mode,a->Light_level);
+		
+		case 3:
+		    a->Light_level = 0;
+		break;
+	}
+
+}
+
+void Light_init(Light_general_t *a){
 	
-case 1:
-Duty = 0.25;
-ccr_value_write(&htim3,channel_state ,Duty);
-Flash_SaveState(a->Light_state,a->Light_mode,a->Light_level);
-Light_level = 2;
-break;
-
-case 2:
-Duty = 0.65;
-ccr_value_write(&htim3,channel_state,Duty);
-Flash_SaveState(a->Light_state,a->Light_mode,a->Light_level);
-Light_level = 3;
-break;
-
-case 3:
-Duty = 1.0;
-ccr_value_write(&htim3,channel_state,Duty);
-Flash_SaveState(a->Light_state,a->Light_mode,a->Light_level);
-Light_level = 1;
-break;
-
+	uint8_t power, color, brightness;
+	if (Flash_LoadState(&power, &color, &brightness)) {
+	   a->Light_state  = (Light_State_t) power;
+	   a->Light_mode  = (Light_Mode_t )color;
+	   a->Light_level = brightness ;
+	} else {
+		// 首次上电，给默认值
+		a->Light_state  = CLOSE;
+		a->Light_mode  = COLD;
+		a->Light_level = 0;
+	}
 }
-}
-

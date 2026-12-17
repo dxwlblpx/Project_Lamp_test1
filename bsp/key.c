@@ -44,14 +44,15 @@ void key1_task(void){    //主函数每过一段时间就调用一次
 	//短按改变状态
 		if(duration <=1000){
 		Light_state_shift (& Light_general );
-		Flash_SaveState (Light_general .Light_state ,Light_general .Light_mode ,Light_general .Light_level );
 		}
 
 	//长按改变模式
 	else{
 		Light_mode_shift (& Light_general );
-		Flash_SaveState (Light_general .Light_state ,Light_general .Light_mode ,Light_general .Light_level );
+	
 	}
+	  start_time = 0;
+	  end_time = 0;
   }
 }
 

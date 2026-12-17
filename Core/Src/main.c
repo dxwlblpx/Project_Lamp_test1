@@ -91,20 +91,18 @@ int main(void)
   /* Initialize all configured peripherals */
   MX_GPIO_Init();
   MX_TIM3_Init();
+  
   /* USER CODE BEGIN 2 */
-uint8_t power, color, brightness;
-if (Flash_LoadState(&power, &color, &brightness)) {
-    Light_general .Light_state  = (Light_State_t) power;
-    Light_general .Light_mode  = (Light_Mode_t )color;
-    Light_general .Light_level = brightness ;
-} else {
-    // 首次上电，给默认值
-    Light_general .Light_state  = CLOSE;
-    Light_general .Light_mode  = COLD;
-    Light_general .Light_level = 1;
-}
-  /* USER CODE END 2 */
+HAL_TIM_PWM_Start (&htim3,TIM_CHANNEL_1) ;
+HAL_TIM_PWM_Start (&htim3,TIM_CHANNEL_2) ;
+
+
 uint32_t tick_10ms = 0;
+Light_init(& Light_general);
+Light_Response(& Light_general);
+
+  /* USER CODE END 2 */
+
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
   while (1)
@@ -115,9 +113,7 @@ uint32_t tick_10ms = 0;
         tick_10ms = now;
         key1_task();		// 每隔10ms触发按键扫描
 		key2_task();
-		
 	}
-	Light_Response (& Light_general );
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */

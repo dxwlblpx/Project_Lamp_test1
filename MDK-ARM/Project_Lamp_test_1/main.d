@@ -27,6 +27,6 @@ project_lamp_test_1\main.o: ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_fl
 project_lamp_test_1\main.o: ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_pwr.h
 project_lamp_test_1\main.o: ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_tim.h
 project_lamp_test_1\main.o: ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_tim_ex.h
-project_lamp_test_1\main.o: ..\bsp\led.h
-project_lamp_test_1\main.o: ..\bsp\key.h
-project_lamp_test_1\main.o: ..\bsp\flash.h
+project_lamp_test_1\main.o: ../bsp/led.h
+project_lamp_test_1\main.o: ../bsp/key.h
+project_lamp_test_1\main.o: ../bsp/flash.h

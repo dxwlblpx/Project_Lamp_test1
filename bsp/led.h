@@ -28,5 +28,5 @@ void Light_state_shift(Light_general_t *a);
 void Light_mode_shift(Light_general_t *a);
 void Light_level_shift(Light_general_t *a);
 void Light_Response(Light_general_t *a);
-	
+void Light_init(Light_general_t *a);	
 #endif
