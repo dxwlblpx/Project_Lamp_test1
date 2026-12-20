@@ -27,7 +27,7 @@ void Light_Response(Light_general_t *a){
 			channel_state = TIM_CHANNEL_2 ;		
 	   }
 		if(a->Light_level == 0){
-			a->Light_level =0;
+			a->Light_level =2;
 		}
 		else{		
 			a->Light_level-=1;
@@ -39,6 +39,7 @@ void Light_Response(Light_general_t *a){
 	if(a->Light_state == CLOSE){
 		__HAL_TIM_SET_COMPARE(&htim3, TIM_CHANNEL_1, 0);
 		__HAL_TIM_SET_COMPARE(&htim3, TIM_CHANNEL_2, 0);
+		Flash_SaveState(a->Light_state,a->Light_mode,a->Light_level);
 	}
 }
 	
@@ -120,6 +121,6 @@ void Light_init(Light_general_t *a){
 		// 首次上电，给默认值
 		a->Light_state  = CLOSE;
 		a->Light_mode  = COLD;
-		a->Light_level = 0;
+		a->Light_level = 1;
 	}
 }

@@ -3,15 +3,8 @@
 
 SetState_t set_state = NORMAL;
 Time_t preview;                  // 预览时间
-uint16_t adc_base;               // 增量基准
-uint8_t  first_run = 1;          // 进入新状态后首次采样标志
-uint8_t  btn_lock = 0;           // 按键锁
-uint8_t  blink_on = 0;           // 闪烁标志
-uint16_t blink_cnt = 0;          // 闪烁计时
-
-// 假设 RTC 当前时间存在这两个全局变量里
-uint8_t rtc_hour = 8;
-uint8_t rtc_min  = 6;
+uint16_t adc_base;               // 电位器增量基准
+uint16_t now;
 
 uint16_t adc_read_avg(void)
 {
@@ -23,15 +16,10 @@ uint16_t adc_read_avg(void)
 
 int16_t adc_delta_steps(void)
 {
-    uint16_t now = adc_read_avg();
-
-    if (first_run) {                 // 进入新状态后第一次采样，只设基准
-        adc_base = now;
-        first_run = 0;
-        return 0;
-    }
+     now = adc_read_avg();
 
     int16_t diff = (int16_t)now - (int16_t)adc_base;
+	adc_base = now;
     int16_t steps = 0;
 
     if (diff >= DEAD_ZONE) {
@@ -44,7 +32,71 @@ int16_t adc_delta_steps(void)
     return steps;
 }
 
-uint32_t  ADC_Read_Once(void){
-HAL
+void advance_state(void)
+{
+    switch (set_state) {
+    case NORMAL:
+        // 进入设置：拷贝当前时间，准备预览
+        preview.hour = time_data.Hours;
+        preview.min  = time_data.Minutes;                        
+        set_state = SET_HOUR;
+        break;
 
+    case SET_HOUR:
+        set_state = SET_MIN;
+        break;
+
+    case SET_MIN:
+        set_state = CONFIRM;
+        // 确认写入 RTC
+        time_data.Hours = preview.hour;
+        time_data.Minutes  = preview.min;
+        HAL_RTC_SetTime(&hrtc, &time_data, RTC_FORMAT_BIN);   
+        
+    case CONFIRM:
+        set_state = NORMAL;
+        break;
+    }
+	  
+}
+
+void set_mode_task(void)
+{	
+	int16_t step = adc_delta_steps();
+	
+    if (step == 0) return;
+	
+
+    switch (set_state) {
+		
+		case NORMAL:
+		case CONFIRM:
+			
+				break;
+		
+		case SET_HOUR:
+			
+			preview.hour = (preview.hour + step + 24) % 24;   // 0–23 循环
+		   
+			break;
+		
+		case SET_MIN:
+			
+			preview.min  = (preview.min  + step + 60) % 60;   // 0–59 循环
+		    
+			break;
+    }
+}
+
+uint16_t ADC_Read_Once (void){
+	
+	HAL_ADC_Start (& hadc1);
+	uint16_t val = 0;
+	
+		if(HAL_ADC_PollForConversion(&hadc1, 10) == HAL_OK) {
+			val = (uint16_t)HAL_ADC_GetValue (&hadc1);
+		}
+		
+    HAL_ADC_Stop(&hadc1);
+	return val;
 }
