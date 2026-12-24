@@ -22,19 +22,8 @@ void Flash_SaveState(uint8_t power, uint8_t color, uint8_t brightness)
 	    
     // 2. 如果整页写满了，擦除整页，从页首重新写
     if (addr >= PARAM_PAGE_ADDR + PARAM_PAGE_SIZE) {
-         FLASH_EraseInitTypeDef erase;
-         uint32_t page_error = 0;
-
-	    erase.TypeErase   = FLASH_TYPEERASE_PAGES;
-	    erase.PageAddress = PARAM_PAGE_ADDR;
-	    erase.NbPages     = 1;
-	    
-	    if(HAL_FLASHEx_Erase(&erase, &page_error)!=HAL_OK){
-		    HAL_FLASH_Lock();
-		    return;
-	    }
-		
-			addr =PARAM_PAGE_ADDR;
+         Flash_ClearParamPage();
+		 addr =PARAM_PAGE_ADDR;
 		
 	}
 	    // 3. 写入 4 字节（按半字写两次，或按字写一次，取决于 HAL 函数）
@@ -74,4 +63,20 @@ uint8_t Flash_LoadState(uint8_t *power, uint8_t *color, uint8_t *brightness)
     *color      = last->color;
     *brightness = last->brightness;
     return 1;
+}
+
+//擦除函数
+
+void Flash_ClearParamPage(void){
+        FLASH_EraseInitTypeDef erase;
+        uint32_t page_error = 0;
+
+	    erase.TypeErase   = FLASH_TYPEERASE_PAGES;
+	    erase.PageAddress = PARAM_PAGE_ADDR;
+	    erase.NbPages     = 1;
+	    
+	    if(HAL_FLASHEx_Erase(&erase, &page_error)!=HAL_OK){
+		    HAL_FLASH_Lock();
+		    return;
+	    }
 }

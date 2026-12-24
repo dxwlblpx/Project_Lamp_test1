@@ -43,7 +43,7 @@ void key1_task(void){    //主函数每过一段时间就调用一次
 		uint32_t duration = end_time - start_time;
 
 	//短按改变状态
-		if(duration <=1000){
+		if(duration <=800){
 		Light_state_shift (& Light_general );
 		}
 
@@ -79,13 +79,13 @@ void key2_task(void){
 
 	if (now == 0 && key_lock ==  0){
 		if(Light_general.Light_state == OPEN){
-		Light_level_shift (& Light_general);
-		key_lock =1;
+			Light_level_shift (& Light_general);
+			key_lock =1;
 	    }
 	}
 
 	if (now == 1){
-	 key_lock = 0;
+		key_lock = 0;
 	}
 
 }

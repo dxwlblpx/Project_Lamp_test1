@@ -124,10 +124,10 @@ HAL_TIM_PWM_Start (&htim3,TIM_CHANNEL_2) ;
 __HAL_RCC_PWR_CLK_ENABLE();      // 使能 PWR 时钟
 HAL_PWR_EnableBkUpAccess();      // 允许访问备份域（RTC)
 
-//DWT初始�?
+//DWT初始化
 DWT_Init ();
 
-//初始化时�?
+//初始化时间
 time_data.Hours = 12;
 time_data.Minutes = 0;
 time_data.Seconds = 0;
@@ -140,12 +140,16 @@ date_data.Date = 18;
 date_data.WeekDay =RTC_WEEKDAY_FRIDAY;
 HAL_RTC_SetDate(&hrtc, &date_data, RTC_FORMAT_BIN);
 
-//读取初始的电位基�?
+//读取初始的电位基准
 adc_base = adc_read_avg();               
 
 uint32_t tick_10ms = 0;
+
+//Flash_ClearParamPage();
 Light_init(& Light_general);
 Light_Response(& Light_general);
+
+
 
 HAL_UART_Receive_IT(& huart1,& bluetooth_tx, 1);
 HAL_UART_Receive_IT(& huart3,voice_tx,2);  //单次执行
@@ -164,8 +168,8 @@ HAL_UART_Receive_IT(& huart3,voice_tx,2);  //单次执行
         key1_task();		// 每隔10ms触发按键扫描
 		key2_task();
 	}
-	Bluetooth_Respose(bluetooth_cmd,&Light_general);
-	Voice_Respose(voice_cmd,&Light_general);
+	Bluetooth_Response(bluetooth_cmd,&Light_general);
+	Voice_Response(voice_cmd,&Light_general);
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */

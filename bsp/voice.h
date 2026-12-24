@@ -7,6 +7,6 @@
 extern uint8_t voice_tx[2];
 extern volatile uint8_t voice_cmd;
 
-void Voice_Respose(uint8_t voice_tx_data,Light_general_t *a);
+void Voice_Response(uint8_t voice_tx_data,Light_general_t *a);
 
 #endif

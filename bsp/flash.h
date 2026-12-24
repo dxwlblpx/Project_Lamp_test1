@@ -16,5 +16,6 @@ typedef struct {
 
 void Flash_SaveState(uint8_t power, uint8_t color, uint8_t brightness);
 uint8_t Flash_LoadState(uint8_t *power, uint8_t *color, uint8_t *brightness);
+void Flash_ClearParamPage(void);
 
 #endif

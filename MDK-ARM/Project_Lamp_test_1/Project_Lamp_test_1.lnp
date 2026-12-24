@@ -33,6 +33,7 @@
 "project_lamp_test_1\bluetooth.o"
 "project_lamp_test_1\uart.o"
 "project_lamp_test_1\cloud.o"
+"project_lamp_test_1\oled.o"
 --strict --scatter "Project_Lamp_test_1\Project_Lamp_test_1.sct"
 --summary_stderr --info summarysizes --map --load_addr_map_info --xref --callgraph --symbols
 --info sizes --info totals --info unused --info veneers

@@ -10,47 +10,49 @@ uint8_t voice_rx;
 volatile uint8_t voice_cmd = 0;
 
 
-void Voice_Respose(uint8_t voice_tx_data,Light_general_t *a){
+void Voice_Response(uint8_t voice_tx_data,Light_general_t *a){
 	if(voice_tx_data != 0){
 		switch(voice_tx_data){
 			case 0x01:
+				if(a->Light_state == CLOSE){
+				 Light_state_shift(a);
+				}
+				//如果灯已打开要有提示语
+				break;
 			case 0x02:
-				Light_state_shift(a);
-	           	Flash_SaveState(a->Light_state,a->Light_mode,a->Light_level);
-			    break;
+				if(a->Light_state == OPEN){	
+					Light_state_shift(a);
+				}
+					break;
 							
 			case 0x03:
-				if(a->Light_level == 0){
+				if(a->Light_level == 1){
 				    voice_rx = 0x07;
 					HAL_UART_Transmit(& huart3,& voice_rx,1,100);
 				}
 				else{
-				Light_level_shift (a);
-				Flash_SaveState(a->Light_state,a->Light_mode,a->Light_level);	
+				Light_level_shift (a);	
 				}
 				break;
 			
 			case 0x04: 	
-                 if(a->Light_level == 1){
+                 if(a->Light_level == 2){
 				    voice_rx = 0x08;
 					HAL_UART_Transmit(& huart3,& voice_rx,1,100);
 				}
-				else if (a->Light_level == 0){
+				else if (a->Light_level == 3){
 					 a->Light_level = 1;
 					 Light_level_shift (a);
-				     Flash_SaveState(a->Light_state,a->Light_mode,a->Light_level);
 				} 
 				
 				else{
-				    a->Light_level = 0;
+				    a->Light_level = 2;
 					Light_level_shift (a);
-					Flash_SaveState(a->Light_state,a->Light_mode,a->Light_level);
 				}
 				break;
 			 case 0x05:
 		     case 0x06:
 					Light_mode_shift(a);
-					Flash_SaveState(a->Light_state,a->Light_mode,a->Light_level);
 			    break;
 			 
 					
