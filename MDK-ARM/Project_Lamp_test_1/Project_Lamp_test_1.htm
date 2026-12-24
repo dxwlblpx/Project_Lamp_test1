@@ -3,7 +3,7 @@
 <title>Static Call Graph - [Project_Lamp_test_1\Project_Lamp_test_1.axf]</title></head>
 <body><HR>
 <H1>Static Call Graph for image Project_Lamp_test_1\Project_Lamp_test_1.axf</H1><HR>
-<BR><P>#&#060CALLGRAPH&#062# ARM Linker, 5060528: Last Updated: Thu Dec 24 11:00:25 2026
+<BR><P>#&#060CALLGRAPH&#062# ARM Linker, 5060528: Last Updated: Thu Dec 24 12:19:24 2026
 <BR><P>
 <H3>Maximum Stack Usage =        168 bytes + Unknown(Functions without stacksize, Cycles, Untraceable Function Pointers)</H3><H3>
 Call chain for Maximum Stack Depth:</H3>
@@ -971,7 +971,7 @@ Global Symbols
 </UL>
 <BR>[Address Reference Count : 1]<UL><LI> startup_stm32f103xb.o(RESET)
 </UL>
-<P><STRONG><a name="[aa]"></a>Light_Response</STRONG> (Thumb, 90 bytes, Stack size 16 bytes, led.o(i.Light_Response))
+<P><STRONG><a name="[aa]"></a>Light_Response</STRONG> (Thumb, 96 bytes, Stack size 16 bytes, led.o(i.Light_Response))
 <BR><BR>[Stack]<UL><LI>Max Depth = 120<LI>Call Chain = Light_Response &rArr; Light_level_shift &rArr; Flash_SaveState &rArr; Flash_ClearParamPage &rArr; HAL_FLASHEx_Erase &rArr; FLASH_WaitForLastOperation
 </UL>
 <BR>[Calls]<UL><LI><a href="#[5f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Flash_SaveState
@@ -982,7 +982,7 @@ Global Symbols
 <LI><a href="#[59]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Light_mode_shift
 </UL>
 
-<P><STRONG><a name="[ab]"></a>Light_init</STRONG> (Thumb, 74 bytes, Stack size 24 bytes, led.o(i.Light_init))
+<P><STRONG><a name="[ab]"></a>Light_init</STRONG> (Thumb, 82 bytes, Stack size 24 bytes, led.o(i.Light_init))
 <BR><BR>[Stack]<UL><LI>Max Depth = 44<LI>Call Chain = Light_init &rArr; Flash_LoadState
 </UL>
 <BR>[Calls]<UL><LI><a href="#[ac]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Flash_LoadState
@@ -990,7 +990,7 @@ Global Symbols
 <BR>[Called By]<UL><LI><a href="#[45]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
 </UL>
 
-<P><STRONG><a name="[57]"></a>Light_level_shift</STRONG> (Thumb, 104 bytes, Stack size 8 bytes, led.o(i.Light_level_shift))
+<P><STRONG><a name="[57]"></a>Light_level_shift</STRONG> (Thumb, 86 bytes, Stack size 8 bytes, led.o(i.Light_level_shift))
 <BR><BR>[Stack]<UL><LI>Max Depth = 104<LI>Call Chain = Light_level_shift &rArr; Flash_SaveState &rArr; Flash_ClearParamPage &rArr; HAL_FLASHEx_Erase &rArr; FLASH_WaitForLastOperation
 </UL>
 <BR>[Calls]<UL><LI><a href="#[ad]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;ccr_value_write
@@ -1118,7 +1118,7 @@ Global Symbols
 </UL>
 <BR>[Address Reference Count : 1]<UL><LI> startup_stm32f103xb.o(RESET)
 </UL>
-<P><STRONG><a name="[b8]"></a>Voice_Response</STRONG> (Thumb, 100 bytes, Stack size 0 bytes, voice.o(i.Voice_Response))
+<P><STRONG><a name="[b8]"></a>Voice_Response</STRONG> (Thumb, 114 bytes, Stack size 0 bytes, voice.o(i.Voice_Response))
 <BR><BR>[Stack]<UL><LI>Max Depth = 120<LI>Call Chain = Voice_Response &rArr; Light_state_shift &rArr; Light_Response &rArr; Light_level_shift &rArr; Flash_SaveState &rArr; Flash_ClearParamPage &rArr; HAL_FLASHEx_Erase &rArr; FLASH_WaitForLastOperation
 </UL>
 <BR>[Calls]<UL><LI><a href="#[58]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Light_state_shift
@@ -1167,7 +1167,7 @@ Global Symbols
 <BR>[Called By]<UL><LI><a href="#[45]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
 </UL>
 
-<P><STRONG><a name="[45]"></a>main</STRONG> (Thumb, 354 bytes, Stack size 16 bytes, main.o(i.main))
+<P><STRONG><a name="[45]"></a>main</STRONG> (Thumb, 358 bytes, Stack size 16 bytes, main.o(i.main))
 <BR><BR>[Stack]<UL><LI>Max Depth = 168<LI>Call Chain = main &rArr; SystemClock_Config &rArr; HAL_RCC_ClockConfig &rArr; HAL_InitTick &rArr; HAL_NVIC_SetPriority
 </UL>
 <BR>[Calls]<UL><LI><a href="#[bf]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;key2_task

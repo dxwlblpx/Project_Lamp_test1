@@ -27,7 +27,8 @@ void Light_Response(Light_general_t *a){
 			channel_state = TIM_CHANNEL_2 ;		
 	   }
 		
-	   if(a->Light_level == 1) a->Light_level =3;
+	   if(a->Light_level == 0) a->Light_level =1;
+	   else if (a->Light_level == 1) a->Light_level =3;
 	   else   a->Light_level = a->Light_level -1;
 	   Light_level_shift(a);
 	}
@@ -85,22 +86,22 @@ void Light_level_shift (Light_general_t *a){
 		case 1:
 			Duty = 0.25;
 			ccr_value_write(&htim3,channel_state ,Duty);
-			Flash_SaveState(a->Light_state,a->Light_mode,a->Light_level);
-			a->Light_level = 2;			
+			a->Light_level = 2;
+			Flash_SaveState(a->Light_state,a->Light_mode,a->Light_level);		
 		break;
 
 		case 2:
 			Duty = 0.55;
 			ccr_value_write(&htim3,channel_state,Duty);
-			Flash_SaveState(a->Light_state,a->Light_mode,a->Light_level);
 			a->Light_level = 3;
+			Flash_SaveState(a->Light_state,a->Light_mode,a->Light_level);		
 		break;
 
 		case 3:
 			Duty = 1.0;
 			ccr_value_write(&htim3,channel_state,Duty);
-			Flash_SaveState(a->Light_state,a->Light_mode,a->Light_level);
-			a->Light_level = 1;		
+			a->Light_level = 1;
+			Flash_SaveState(a->Light_state,a->Light_mode,a->Light_level);		
 		break;
 	}
 
@@ -124,6 +125,6 @@ void Light_init(Light_general_t *a){
 		// 首次上电，给默认值
 			a->Light_state  = CLOSE;
 			a->Light_mode  = COLD;
-			a->Light_level = 1;
+			a->Light_level = 0;
 	}
 }

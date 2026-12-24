@@ -51,12 +51,17 @@ void Voice_Response(uint8_t voice_tx_data,Light_general_t *a){
 				}
 				break;
 			 case 0x05:
-		     case 0x06:
+				 if(a->Light_mode == WARMTH){
 					Light_mode_shift(a);
+				 }
+			    break;				 
+		     case 0x06:
+				 if(a->Light_mode == COLD){
+					Light_mode_shift(a);
+				 }
 			    break;
 			 
 					
 	}
-		voice_tx_data = 0;
   }	
 }

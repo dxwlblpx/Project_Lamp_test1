@@ -169,7 +169,9 @@ HAL_UART_Receive_IT(& huart3,voice_tx,2);  //单次执行
 		key2_task();
 	}
 	Bluetooth_Response(bluetooth_cmd,&Light_general);
+	bluetooth_cmd = 0;
 	Voice_Response(voice_cmd,&Light_general);
+	voice_cmd = 0;
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */

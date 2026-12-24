@@ -51,9 +51,7 @@ void Bluetooth_Response(uint8_t bluetooth_tx_data,Light_general_t *a){
 					Light_mode_shift(a);
 				}
 			}
-			    break;
-			 
-		}
-		bluetooth_tx_data = 0;
+			    break;		 
+	}
   }	
 }
