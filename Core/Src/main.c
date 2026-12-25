@@ -21,6 +21,7 @@
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
+#include <stdio.h>
 #include "led.h"
 #include "key.h"
 #include "flash.h"
@@ -28,6 +29,7 @@
 #include "dht11.h"
 #include "voice.h"
 #include "bluetooth.h"
+#include "oled.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -60,6 +62,8 @@ UART_HandleTypeDef huart3;
 
 /* USER CODE BEGIN PV */
 RTC_TimeTypeDef time_data;
+uint8_t temp,humi;
+
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -124,10 +128,10 @@ HAL_TIM_PWM_Start (&htim3,TIM_CHANNEL_2) ;
 __HAL_RCC_PWR_CLK_ENABLE();      // 使能 PWR 时钟
 HAL_PWR_EnableBkUpAccess();      // 允许访问备份域（RTC)
 
-//DWT初始化
+//DWT初始�?
 DWT_Init ();
 
-//初始化时间
+//初始化时�?
 time_data.Hours = 12;
 time_data.Minutes = 0;
 time_data.Seconds = 0;
@@ -140,34 +144,62 @@ date_data.Date = 18;
 date_data.WeekDay =RTC_WEEKDAY_FRIDAY;
 HAL_RTC_SetDate(&hrtc, &date_data, RTC_FORMAT_BIN);
 
-//读取初始的电位基准
+//读取初始的电位基�?
 adc_base = adc_read_avg();               
 
 uint32_t tick_10ms = 0;
+uint32_t tick_200ms = 0;
+uint32_t dht_tick = 0;
 
 //Flash_ClearParamPage();
 Light_init(& Light_general);
 Light_Response(& Light_general);
 
-
-
 HAL_UART_Receive_IT(& huart1,& bluetooth_tx, 1);
 HAL_UART_Receive_IT(& huart3,voice_tx,2);  //单次执行
 
+
+//屏幕上固定内容显�?
+OLED_display_fixed();
 
   /* USER CODE END 2 */
 
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
   while (1)
-  {
+  {	
 	uint32_t now = HAL_GetTick();
-
     if (now - tick_10ms >= 10) {     // 10ms 节拍
         tick_10ms = now;
         key1_task();		// 每隔10ms触发按键扫描
 		key2_task();
+		key3_task();
 	}
+	
+	if (now - tick_200ms >= 200) {     // 200ms 节拍
+        tick_200ms = now;
+		HAL_RTC_GetTime(&hrtc, &time_data, RTC_FORMAT_BIN);
+		HAL_RTC_GetDate(&hrtc, &date_data, RTC_FORMAT_BIN);
+		OLED_display_change();
+	}
+	
+	if (now - blink_tick >= 500) {     // 500ms 节拍
+        blink_tick = now;
+		blink_flag =! blink_flag;
+	} 
+	
+	//读温湿度传感�?
+    if (now - dht_tick >= 1000) {
+		dht_tick = now;
+		uint8_t t, h;
+		if (DHT11_Read(&t, &h) == 0) {   // 返回0，成功再写入
+			temp = t;
+			humi = h;
+		}
+	}
+	
+	set_mode_task();
+
 	Bluetooth_Response(bluetooth_cmd,&Light_general);
 	bluetooth_cmd = 0;
 	Voice_Response(voice_cmd,&Light_general);
@@ -548,8 +580,8 @@ static void MX_GPIO_Init(void)
   /*Configure GPIO pin Output Level */
   HAL_GPIO_WritePin(GPIOB, GPIO_PIN_1, GPIO_PIN_SET);
 
-  /*Configure GPIO pins : PB0 PB15 PB8 PB9 */
-  GPIO_InitStruct.Pin = GPIO_PIN_0|GPIO_PIN_15|GPIO_PIN_8|GPIO_PIN_9;
+  /*Configure GPIO pins : PB0 PB8 PB9 */
+  GPIO_InitStruct.Pin = GPIO_PIN_0|GPIO_PIN_8|GPIO_PIN_9;
   GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
   GPIO_InitStruct.Pull = GPIO_PULLUP;
   HAL_GPIO_Init(GPIOB, &GPIO_InitStruct);

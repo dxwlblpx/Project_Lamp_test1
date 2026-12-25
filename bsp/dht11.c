@@ -9,7 +9,7 @@ static void DHT11_SetOutput(void)
     gpio.Mode = GPIO_MODE_OUTPUT_PP;
     gpio.Pull = GPIO_PULLUP;
     gpio.Speed = GPIO_SPEED_FREQ_HIGH;
-    HAL_GPIO_Init(GPIOA, &gpio);
+    HAL_GPIO_Init(GPIOB, &gpio);
 }
 // 切换为输入（上拉）
 static void DHT11_SetInput(void)
@@ -18,7 +18,7 @@ static void DHT11_SetInput(void)
     gpio.Pin = GPIO_PIN_1;
     gpio.Mode = GPIO_MODE_INPUT;
     gpio.Pull = GPIO_PULLUP;
-    HAL_GPIO_Init(GPIOA, &gpio);
+    HAL_GPIO_Init(GPIOB, &gpio);
 }
 
 uint8_t DHT11_Read(uint8_t *temp, uint8_t *humi)
@@ -28,11 +28,11 @@ uint8_t DHT11_Read(uint8_t *temp, uint8_t *humi)
 
     // 1. 主机发起：拉低至少 18ms
     DHT11_SetOutput();
-    HAL_GPIO_WritePin(GPIOA, GPIO_PIN_1, GPIO_PIN_RESET);
-    HAL_Delay(20);   // 20ms，HAL_Delay 是 ms 级，够用
+    HAL_GPIO_WritePin(GPIOB, GPIO_PIN_1, GPIO_PIN_RESET);
+    HAL_Delay(20);   // 20ms，HAL_Delay 是 ms 级
 
     // 2. 释放总线，拉高
-    HAL_GPIO_WritePin(GPIOA, GPIO_PIN_1, GPIO_PIN_SET);
+    HAL_GPIO_WritePin(GPIOB, GPIO_PIN_1, GPIO_PIN_SET);
     delay_us(30);    // 20~40µs，用微秒延时
 
     // 3. 切换为输入
@@ -49,7 +49,7 @@ uint8_t DHT11_Read(uint8_t *temp, uint8_t *humi)
             // 每个 bit 先有 50µs 低电平，然后高电平长度区分 0/1
             if (DHT11_Wait(1, 100) != 0) return 2;  // 等高电平开始
             delay_us(40);                   // 高电平持续 26~28µs 是 0，70µs 是 1
-            if (HAL_GPIO_ReadPin(GPIOA, GPIO_PIN_1) == GPIO_PIN_SET) {
+            if (HAL_GPIO_ReadPin(GPIOB, GPIO_PIN_1) == GPIO_PIN_SET) {
                 buf[i] |= (1 << (7 - j));           // 还是高 → 1
             }
             // 等这个 bit 的高电平结束
@@ -68,7 +68,7 @@ uint8_t DHT11_Read(uint8_t *temp, uint8_t *humi)
 // 等待指定电平，超时返回 1
 static uint8_t DHT11_Wait(uint8_t level, uint16_t timeout_us)
 {
-    while (HAL_GPIO_ReadPin(GPIOA, GPIO_PIN_1) != level) {
+    while (HAL_GPIO_ReadPin(GPIOB, GPIO_PIN_1) != level) {
         if (--timeout_us == 0) return 1;
         delay_us(1);
     }

@@ -4,6 +4,9 @@
 #include "flash.h"
 #include "ADC.h"
 
+uint8_t blink_flag = 1;
+uint32_t blink_tick = 0;
+
 //按键1：实现灯的开关及冷暖光转换
 
 void key1_task(void){    //主函数每过一段时间就调用一次
@@ -89,12 +92,13 @@ void key2_task(void){
 	}
 
 }
+//时间设置状态机
 
 void key3_task(void)      // 每 10ms 调用一次
 {
     static uint8_t last = 1;
     static uint8_t cnt = 0;
-	uint8_t  key_lock = 0; 
+	static uint8_t  key_lock = 0; 
     uint8_t now = HAL_GPIO_ReadPin(GPIOB,GPIO_PIN_9);
 
     if (now != last){ 
@@ -110,33 +114,6 @@ void key3_task(void)      // 每 10ms 调用一次
     if (now == 0 && key_lock == 0) {   // 按下瞬间
         key_lock = 1;
         advance_state();
-    }
-    if (now == 1) key_lock = 0;        // 松开解锁
-}
-
-void key4_task(void)      // 每 10ms 调用一次
-{
-    static uint8_t last = 1;
-    static uint8_t cnt = 0;
-	uint8_t  key_lock = 0; 
-    uint8_t now = HAL_GPIO_ReadPin(GPIOB,GPIO_PIN_15);
-
-    if (now != last){ 
-	 	cnt = 0; 
-		last = now; 
-		return; 
-     }
-    if (cnt < 3) { 
-		cnt++; 
-		return; 
 	}
-
-    if (now == 0 && key_lock == 0) {   // 按下瞬间
-        key_lock = 1;
-        set_mode_task();
-    }
     if (now == 1) key_lock = 0;        // 松开解锁
 }
-
-
-

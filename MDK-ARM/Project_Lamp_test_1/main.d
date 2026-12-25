@@ -33,6 +33,7 @@ project_lamp_test_1\main.o: ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_rt
 project_lamp_test_1\main.o: ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_tim.h
 project_lamp_test_1\main.o: ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_tim_ex.h
 project_lamp_test_1\main.o: ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_uart.h
+project_lamp_test_1\main.o: D:\Keil5\ARM\ARMCC\Bin\..\include\stdio.h
 project_lamp_test_1\main.o: ../bsp/led.h
 project_lamp_test_1\main.o: ../bsp/key.h
 project_lamp_test_1\main.o: ../bsp/flash.h
@@ -40,3 +41,4 @@ project_lamp_test_1\main.o: ../bsp/ADC.h
 project_lamp_test_1\main.o: ../bsp/dht11.h
 project_lamp_test_1\main.o: ../bsp/voice.h
 project_lamp_test_1\main.o: ../bsp/bluetooth.h
+project_lamp_test_1\main.o: ../bsp/oled.h

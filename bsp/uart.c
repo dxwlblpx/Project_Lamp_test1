@@ -15,8 +15,10 @@ void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart)
 	
 	if (huart->Instance == USART3) {
         if(voice_tx[0]==0xA0){
-		voice_cmd = voice_tx[1];  // 保存收到的指令字节
+			if(voice_tx[1] != 0xA0){
+				voice_cmd = voice_tx[1];  // 保存收到的指令字节
 		}
+	}
 		// 重新开启接收，准备下一字节
         HAL_UART_Receive_IT(huart,voice_tx, 2);
     }

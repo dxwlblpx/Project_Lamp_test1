@@ -17,51 +17,67 @@ void Voice_Response(uint8_t voice_tx_data,Light_general_t *a){
 				if(a->Light_state == CLOSE){
 				 Light_state_shift(a);
 				}
-				//如果灯已打开要有提示语
+				else{
+				 voice_rx = 0x07;                                //台灯本是打开的状态下回传信息，语音播报给出提示
+				 HAL_UART_Transmit(& huart3,& voice_rx,1,100);
+				}
 				break;
+				
 			case 0x02:
 				if(a->Light_state == OPEN){	
 					Light_state_shift(a);
 				}
-					break;
+				else{
+				    voice_rx = 0x08;                             //台灯本是关闭的状态下回传信息，语音播报给出提示
+					HAL_UART_Transmit(& huart3,& voice_rx,1,100);
+				}
+				break;
 							
 			case 0x03:
 				if(a->Light_level == 1){
-				    voice_rx = 0x07;
+				    voice_rx = 0x09;                              //亮度原本已达到最大，语音播报给出提示
 					HAL_UART_Transmit(& huart3,& voice_rx,1,100);
 				}
 				else{
-				Light_level_shift (a);	
+					Light_level_shift (a);	
 				}
 				break;
 			
 			case 0x04: 	
                  if(a->Light_level == 2){
-				    voice_rx = 0x08;
-					HAL_UART_Transmit(& huart3,& voice_rx,1,100);
+				    voice_rx = 0x0A;                              //亮度原本已达到最小，语音播报给出提示
+				    HAL_UART_Transmit(& huart3,& voice_rx,1,100);
 				}
-				else if (a->Light_level == 3){
+				 else if (a->Light_level == 3){
 					 a->Light_level = 1;
 					 Light_level_shift (a);
 				} 
 				
-				else{
+				 else{
 				    a->Light_level = 2;
 					Light_level_shift (a);
 				}
 				break;
+				
 			 case 0x05:
 				 if(a->Light_mode == WARMTH){
 					Light_mode_shift(a);
 				 }
-			    break;				 
+				 else{
+					voice_rx = 0x0B;                            //原本就是冷灯状态，回传信息，语音播报给出提示
+					HAL_UART_Transmit(& huart3,& voice_rx,1,100);
+					 }
+			    break;
+				 
 		     case 0x06:
 				 if(a->Light_mode == COLD){
 					Light_mode_shift(a);
 				 }
-			    break;
-			 
-					
+				 else {
+				    voice_rx = 0x0C;                             //原本就是暖灯状态，回传信息，语音播报给出提示
+					HAL_UART_Transmit(& huart3,& voice_rx,1,100);
+				 }
+			    break;					
 	}
   }	
 }
