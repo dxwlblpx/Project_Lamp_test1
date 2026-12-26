@@ -336,7 +336,7 @@
               <MiscControls></MiscControls>
               <Define>USE_HAL_DRIVER,STM32F103xB</Define>
               <Undefine></Undefine>
-              <IncludePath>../Core/Inc;../Drivers/STM32F1xx_HAL_Driver/Inc;../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy;../Drivers/CMSIS/Device/ST/STM32F1xx/Include;../Drivers/CMSIS/Include;../bsp</IncludePath>
+              <IncludePath>../Core/Inc;../Drivers/STM32F1xx_HAL_Driver/Inc;../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy;../Drivers/CMSIS/Device/ST/STM32F1xx/Include;../Drivers/CMSIS/Include;../bsp;..\Gizwits</IncludePath>
             </VariousControls>
           </Cads>
           <Aads>
@@ -934,6 +934,91 @@
               <FileName>oledfont.h</FileName>
               <FileType>5</FileType>
               <FilePath>..\bsp\oledfont.h</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>Gizwits</GroupName>
+          <Files>
+            <File>
+              <FileName>hal_flash.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>D:\Gizwits\MCU_STM32F103C8x_source\Hal\hal_flash.c</FilePath>
+            </File>
+            <File>
+              <FileName>hal_flash.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>D:\Gizwits\MCU_STM32F103C8x_source\Hal\hal_flash.h</FilePath>
+            </File>
+            <File>
+              <FileName>hal_key.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>D:\Gizwits\MCU_STM32F103C8x_source\Hal\hal_key.c</FilePath>
+            </File>
+            <File>
+              <FileName>hal_key.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>D:\Gizwits\MCU_STM32F103C8x_source\Hal\hal_key.h</FilePath>
+            </File>
+            <File>
+              <FileName>gizwits_product.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>D:\Gizwits\MCU_STM32F103C8x_source\Gizwits\gizwits_product.c</FilePath>
+            </File>
+            <File>
+              <FileName>gizwits_product.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>D:\Gizwits\MCU_STM32F103C8x_source\Gizwits\gizwits_product.h</FilePath>
+            </File>
+            <File>
+              <FileName>gizwits_protocol.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>D:\Gizwits\MCU_STM32F103C8x_source\Gizwits\gizwits_protocol.c</FilePath>
+            </File>
+            <File>
+              <FileName>gizwits_protocol.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>D:\Gizwits\MCU_STM32F103C8x_source\Gizwits\gizwits_protocol.h</FilePath>
+            </File>
+            <File>
+              <FileName>common.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>D:\Gizwits\MCU_STM32F103C8x_source\Utils\common.c</FilePath>
+            </File>
+            <File>
+              <FileName>common.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>D:\Gizwits\MCU_STM32F103C8x_source\Utils\common.h</FilePath>
+            </File>
+            <File>
+              <FileName>dataPointTools.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>D:\Gizwits\MCU_STM32F103C8x_source\Utils\dataPointTools.c</FilePath>
+            </File>
+            <File>
+              <FileName>dataPointTools.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>D:\Gizwits\MCU_STM32F103C8x_source\Utils\dataPointTools.h</FilePath>
+            </File>
+            <File>
+              <FileName>gagent_md5.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>D:\Gizwits\MCU_STM32F103C8x_source\Utils\gagent_md5.c</FilePath>
+            </File>
+            <File>
+              <FileName>gagent_md5.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>D:\Gizwits\MCU_STM32F103C8x_source\Utils\gagent_md5.h</FilePath>
+            </File>
+            <File>
+              <FileName>ringbuffer.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>D:\Gizwits\MCU_STM32F103C8x_source\Utils\ringbuffer.c</FilePath>
+            </File>
+            <File>
+              <FileName>ringBuffer.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>D:\Gizwits\MCU_STM32F103C8x_source\Utils\ringBuffer.h</FilePath>
             </File>
           </Files>
         </Group>

@@ -34,6 +34,14 @@
 "project_lamp_test_1\uart.o"
 "project_lamp_test_1\cloud.o"
 "project_lamp_test_1\oled.o"
+"project_lamp_test_1\hal_flash.o"
+"project_lamp_test_1\hal_key.o"
+"project_lamp_test_1\gizwits_product.o"
+"project_lamp_test_1\gizwits_protocol.o"
+"project_lamp_test_1\common.o"
+"project_lamp_test_1\datapointtools.o"
+"project_lamp_test_1\gagent_md5.o"
+"project_lamp_test_1\ringbuffer.o"
 --library_type=microlib --strict --scatter "Project_Lamp_test_1\Project_Lamp_test_1.sct"
 --summary_stderr --info summarysizes --map --load_addr_map_info --xref --callgraph --symbols
 --info sizes --info totals --info unused --info veneers

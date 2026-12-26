@@ -2,6 +2,8 @@
 #include "uart.h"
 #include "voice.h"
 #include "bluetooth.h"
+#include "gizwits_product.h"
+
 
 void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart)   
 {
@@ -11,6 +13,11 @@ void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart)
 		
 		// 重新开启接收，准备下一字节
         HAL_UART_Receive_IT(huart,& bluetooth_tx, 1);
+    }
+	else if(huart->Instance == USART2) {  
+		gizPutData(&aRxBuffer, 1);
+
+		HAL_UART_Receive_IT(huart, &aRxBuffer, 1);//开启下一次接收中断  
     }
 	
 	if (huart->Instance == USART3) {

@@ -42,3 +42,11 @@ project_lamp_test_1\main.o: ../bsp/dht11.h
 project_lamp_test_1\main.o: ../bsp/voice.h
 project_lamp_test_1\main.o: ../bsp/bluetooth.h
 project_lamp_test_1\main.o: ../bsp/oled.h
+project_lamp_test_1\main.o: ..\Gizwits\gizwits_product.h
+project_lamp_test_1\main.o: ..\Gizwits\gizwits_protocol.h
+project_lamp_test_1\main.o: D:\Keil5\ARM\ARMCC\Bin\..\include\stdbool.h
+project_lamp_test_1\main.o: D:\Keil5\ARM\ARMCC\Bin\..\include\stdlib.h
+project_lamp_test_1\main.o: D:\Keil5\ARM\ARMCC\Bin\..\include\string.h
+project_lamp_test_1\main.o: ..\Gizwits\common.h
+project_lamp_test_1\main.o: D:\Keil5\ARM\ARMCC\Bin\..\include\ctype.h
+project_lamp_test_1\main.o: ..\Gizwits\gagent_md5.h
