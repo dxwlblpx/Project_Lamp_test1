@@ -65,7 +65,7 @@ UART_HandleTypeDef huart3;
 /* USER CODE BEGIN PV */
 RTC_TimeTypeDef time_data;
 uint8_t temp,humi;
-
+extern uint8_t aRxBuffer;
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -126,6 +126,9 @@ int main(void)
   MX_RTC_Init();
   MX_TIM2_Init();
   /* USER CODE BEGIN 2 */
+OLED_Init();
+OLED_display_fixed(); //屏幕上固定内容显示
+
 gizwitsInit();                    // 机智云协议初始化
 gizwitsSetMode(WIFI_SOFTAP_MODE); //热点配网
 
@@ -162,12 +165,9 @@ uint32_t dht_tick = 0;
 Light_init(& Light_general);
 Light_Response(& Light_general);
 
-HAL_UART_Receive_IT(& huart1,& bluetooth_tx, 1);
-HAL_UART_Receive_IT(& huart3,voice_tx,2);  //单次执行
-
-
-//屏幕上固定内容显�?
-OLED_display_fixed();
+HAL_UART_Receive_IT(&huart1,& bluetooth_tx, 1);
+HAL_UART_Receive_IT(&huart2, &aRxBuffer, 1);
+HAL_UART_Receive_IT(&huart3,&voice_tx,1);  //单次执行
 
   /* USER CODE END 2 */
 
@@ -207,6 +207,8 @@ OLED_display_fixed();
 	
 	set_mode_task();
 
+	Voice_Delay();
+	
 	Bluetooth_Response(bluetooth_cmd,&Light_general);
 	bluetooth_cmd = 0;
 	Voice_Response(voice_cmd,&Light_general);

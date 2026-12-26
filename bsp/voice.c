@@ -5,8 +5,9 @@
 
 extern UART_HandleTypeDef huart3;
 
-uint8_t voice_tx[2];
-uint8_t voice_rx;
+uint8_t voice_tx;
+uint8_t voice_rx = 0;
+uint32_t voice_tick = 0;
 volatile uint8_t voice_cmd = 0;
 
 
@@ -19,7 +20,7 @@ void Voice_Response(uint8_t voice_tx_data,Light_general_t *a){
 				}
 				else{
 				 voice_rx = 0x07;                                //台灯本是打开的状态下回传信息，语音播报给出提示
-				 HAL_UART_Transmit(& huart3,& voice_rx,1,100);
+                 voice_tick = HAL_GetTick();
 				}
 				break;
 				
@@ -29,14 +30,14 @@ void Voice_Response(uint8_t voice_tx_data,Light_general_t *a){
 				}
 				else{
 				    voice_rx = 0x08;                             //台灯本是关闭的状态下回传信息，语音播报给出提示
-					HAL_UART_Transmit(& huart3,& voice_rx,1,100);
+					voice_tick = HAL_GetTick();
 				}
 				break;
 							
 			case 0x03:
 				if(a->Light_level == 1){
 				    voice_rx = 0x09;                              //亮度原本已达到最大，语音播报给出提示
-					HAL_UART_Transmit(& huart3,& voice_rx,1,100);
+					voice_tick = HAL_GetTick();
 				}
 				else{
 					Light_level_shift (a);	
@@ -46,7 +47,7 @@ void Voice_Response(uint8_t voice_tx_data,Light_general_t *a){
 			case 0x04: 	
                  if(a->Light_level == 2){
 				    voice_rx = 0x0A;                              //亮度原本已达到最小，语音播报给出提示
-				    HAL_UART_Transmit(& huart3,& voice_rx,1,100);
+					voice_tick = HAL_GetTick();
 				}
 				 else if (a->Light_level == 3){
 					 a->Light_level = 1;
@@ -65,7 +66,7 @@ void Voice_Response(uint8_t voice_tx_data,Light_general_t *a){
 				 }
 				 else{
 					voice_rx = 0x0B;                            //原本就是冷灯状态，回传信息，语音播报给出提示
-					HAL_UART_Transmit(& huart3,& voice_rx,1,100);
+					voice_tick = HAL_GetTick();
 					 }
 			    break;
 				 
@@ -75,9 +76,18 @@ void Voice_Response(uint8_t voice_tx_data,Light_general_t *a){
 				 }
 				 else {
 				    voice_rx = 0x0C;                             //原本就是暖灯状态，回传信息，语音播报给出提示
-					HAL_UART_Transmit(& huart3,& voice_rx,1,100);
+					voice_tick = HAL_GetTick();
 				 }
 			    break;					
 	}
   }	
+}
+
+void Voice_Delay(void)
+{
+    if (voice_rx != 0 && (HAL_GetTick() - voice_tick >= 800)) {
+        uint8_t tmp = voice_rx;
+        voice_rx = 0;
+        HAL_UART_Transmit(&huart3, &tmp, 1, 100);
+    }
 }

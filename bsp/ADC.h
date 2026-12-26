@@ -14,7 +14,7 @@ typedef struct {
 	uint8_t min; 
 } Time_t;
 
-#define DEAD_ZONE 70
+#define DEAD_ZONE 60
 #define ADC_SAMPLES 8
 
 uint16_t adc_read_avg(void);

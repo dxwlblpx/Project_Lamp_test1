@@ -32,7 +32,6 @@
 "project_lamp_test_1\voice.o"
 "project_lamp_test_1\bluetooth.o"
 "project_lamp_test_1\uart.o"
-"project_lamp_test_1\cloud.o"
 "project_lamp_test_1\oled.o"
 "project_lamp_test_1\hal_flash.o"
 "project_lamp_test_1\hal_key.o"
