@@ -4,9 +4,6 @@
 #include "flash.h"
 #include "ADC.h"
 
-uint8_t blink_flag = 1;
-uint32_t blink_tick = 0;
-
 //按键1：实现灯的开关及冷暖光转换
 
 void key1_task(void){    //主函数每过一段时间就调用一次

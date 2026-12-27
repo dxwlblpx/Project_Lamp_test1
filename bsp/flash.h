@@ -11,7 +11,7 @@ typedef struct {
     uint8_t magic;       // 0xA5 表示这条记录有效
     uint8_t power;       // 0关 1开
     uint8_t color;       // 0冷 1暖
-    uint8_t brightness;  // 1~4档
+    uint8_t brightness;  // 1~3档
 } LampParam_t;           // 共4字节
 
 void Flash_SaveState(uint8_t power, uint8_t color, uint8_t brightness);

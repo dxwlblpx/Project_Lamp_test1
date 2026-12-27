@@ -7,30 +7,30 @@ extern UART_HandleTypeDef huart3;
 
 uint8_t voice_tx;
 uint8_t voice_rx = 0;
-uint32_t voice_tick = 0;
+uint32_t voice_tick = 0;         //多条语音发送时做非阻塞延时
 volatile uint8_t voice_cmd = 0;
 
 
 void Voice_Response(uint8_t voice_tx_data,Light_general_t *a){
-	if(voice_tx_data != 0){
+	if(voice_tx_data != 0){                                      //确保有数据读入且是有效指令
 		switch(voice_tx_data){
 			case 0x01:
 				if(a->Light_state == CLOSE){
-				 Light_state_shift(a);
+					 Light_state_shift(a);
 				}
 				else{
-				 voice_rx = 0x07;                                //台灯本是打开的状态下回传信息，语音播报给出提示
-                 voice_tick = HAL_GetTick();
+					 voice_rx = 0x07;                                //台灯本是打开的状态下回传信息，语音播报给出提示
+					 voice_tick = HAL_GetTick();
 				}
 				break;
 				
 			case 0x02:
 				if(a->Light_state == OPEN){	
-					Light_state_shift(a);
+					 Light_state_shift(a);
 				}
 				else{
-				    voice_rx = 0x08;                             //台灯本是关闭的状态下回传信息，语音播报给出提示
-					voice_tick = HAL_GetTick();
+					 voice_rx = 0x08;                             //台灯本是关闭的状态下回传信息，语音播报给出提示
+					 voice_tick = HAL_GetTick();
 				}
 				break;
 							

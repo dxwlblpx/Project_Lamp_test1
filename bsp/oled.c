@@ -9,6 +9,7 @@
 
 extern I2C_HandleTypeDef hi2c1; 
 
+
 //写命令或写数据
 void OLED_WriteCmd(uint8_t cmd)
 {
@@ -125,7 +126,6 @@ void OLED_display_change(void){
     char c[8]={0};
 	
 	//显示时间
-	//正常或确认状态
 	if(set_state == NORMAL){
 	    sprintf(c,"%2d",time_data.Hours);  //格式化:将数字转化为字符
 		OLED_ShowString(40,0,c);

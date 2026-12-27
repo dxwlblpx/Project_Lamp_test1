@@ -1,6 +1,6 @@
 Dependencies for Project 'Project_Lamp_test_1', Target 'Project_Lamp_test_1': (DO NOT MODIFY !)
 F (startup_stm32f103xb.s)(0x6B2E4CE7)(--cpu Cortex-M3 --pd "__EVAL SETA 1" -g --apcs=interwork --pd "__MICROLIB SETA 1"-I.\RTE\_Project_Lamp_test_1-ID:\Keil5\ARM\PACK\ARM\CMSIS\5.0.1\CMSIS\Include-ID:\Keil5\ARM\PACK\Keil\STM32F1xx_DFP\2.4.0\Device\Include--pd "__UVISION_VERSION SETA 524" --pd "_RTE_ SETA 1" --pd "STM32F10X_MD SETA 1"--list startup_stm32f103xb.lst --xref -o project_lamp_test_1\startup_stm32f103xb.o --depend project_lamp_test_1\startup_stm32f103xb.d)
-F (../Core/Src/main.c)(0x6B2F6FBB)(--c99 -c --cpu Cortex-M3 -D__EVAL -D__MICROLIB -g -O3 --apcs=interwork --split_sections -I ../Core/Inc -I ../Drivers/STM32F1xx_HAL_Driver/Inc -I ../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32F1xx/Include -I ../Drivers/CMSIS/Include -I ../bsp -I ..\Gizwits-I.\RTE\_Project_Lamp_test_1-ID:\Keil5\ARM\PACK\ARM\CMSIS\5.0.1\CMSIS\Include-ID:\Keil5\ARM\PACK\Keil\STM32F1xx_DFP\2.4.0\Device\Include-D__UVISION_VERSION="524" -D_RTE_ -DSTM32F10X_MD -DUSE_HAL_DRIVER -DSTM32F103xB-o project_lamp_test_1\main.o --omf_browse project_lamp_test_1\main.crf --depend project_lamp_test_1\main.d)
+F (../Core/Src/main.c)(0x6B309711)(--c99 -c --cpu Cortex-M3 -D__EVAL -D__MICROLIB -g -O3 --apcs=interwork --split_sections -I ../Core/Inc -I ../Drivers/STM32F1xx_HAL_Driver/Inc -I ../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32F1xx/Include -I ../Drivers/CMSIS/Include -I ../bsp -I ..\Gizwits-I.\RTE\_Project_Lamp_test_1-ID:\Keil5\ARM\PACK\ARM\CMSIS\5.0.1\CMSIS\Include-ID:\Keil5\ARM\PACK\Keil\STM32F1xx_DFP\2.4.0\Device\Include-D__UVISION_VERSION="524" -D_RTE_ -DSTM32F10X_MD -DUSE_HAL_DRIVER -DSTM32F103xB-o project_lamp_test_1\main.o --omf_browse project_lamp_test_1\main.crf --depend project_lamp_test_1\main.d)
 I (../Core/Inc/main.h)(0x6B2343E0)
 I (../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal.h)(0x6AFA8D95)
 I (../Core/Inc/stm32f1xx_hal_conf.h)(0x6B24FF6A)
@@ -36,13 +36,13 @@ I (../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_tim_ex.h)(0x6AFA8D95)
 I (../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_uart.h)(0x6AFA8D95)
 I (D:\Keil5\ARM\ARMCC\include\stdio.h)(0x588B8344)
 I (../bsp/led.h)(0x6B23A7FB)
-I (../bsp/key.h)(0x6B2E3861)
-I (../bsp/flash.h)(0x6B2B699A)
+I (../bsp/key.h)(0x6B306D59)
+I (../bsp/flash.h)(0x6B307403)
 I (../bsp/ADC.h)(0x6B2F42C4)
 I (../bsp/dht11.h)(0x6B25DB76)
 I (../bsp/voice.h)(0x6B2F6FBB)
 I (../bsp/bluetooth.h)(0x6B2C9BAE)
-I (../bsp/oled.h)(0x6B2E32C9)
+I (../bsp/oled.h)(0x6B307403)
 I (..\Gizwits\gizwits_product.h)(0x6B2F06B2)
 I (..\Gizwits\gizwits_protocol.h)(0x6B2F06B2)
 I (D:\Keil5\ARM\ARMCC\include\stdbool.h)(0x588B8344)
@@ -780,7 +780,7 @@ I (../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_rtc_ex.h)(0x6AFA8D95)
 I (../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_tim.h)(0x6AFA8D95)
 I (../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_tim_ex.h)(0x6AFA8D95)
 I (../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_uart.h)(0x6AFA8D95)
-F (..\bsp\led.c)(0x6B2C967A)(--c99 -c --cpu Cortex-M3 -D__EVAL -D__MICROLIB -g -O3 --apcs=interwork --split_sections -I ../Core/Inc -I ../Drivers/STM32F1xx_HAL_Driver/Inc -I ../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32F1xx/Include -I ../Drivers/CMSIS/Include -I ../bsp -I ..\Gizwits-I.\RTE\_Project_Lamp_test_1-ID:\Keil5\ARM\PACK\ARM\CMSIS\5.0.1\CMSIS\Include-ID:\Keil5\ARM\PACK\Keil\STM32F1xx_DFP\2.4.0\Device\Include-D__UVISION_VERSION="524" -D_RTE_ -DSTM32F10X_MD -DUSE_HAL_DRIVER -DSTM32F103xB-o project_lamp_test_1\led.o --omf_browse project_lamp_test_1\led.crf --depend project_lamp_test_1\led.d)
+F (..\bsp\led.c)(0x6B307403)(--c99 -c --cpu Cortex-M3 -D__EVAL -D__MICROLIB -g -O3 --apcs=interwork --split_sections -I ../Core/Inc -I ../Drivers/STM32F1xx_HAL_Driver/Inc -I ../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32F1xx/Include -I ../Drivers/CMSIS/Include -I ../bsp -I ..\Gizwits-I.\RTE\_Project_Lamp_test_1-ID:\Keil5\ARM\PACK\ARM\CMSIS\5.0.1\CMSIS\Include-ID:\Keil5\ARM\PACK\Keil\STM32F1xx_DFP\2.4.0\Device\Include-D__UVISION_VERSION="524" -D_RTE_ -DSTM32F10X_MD -DUSE_HAL_DRIVER -DSTM32F103xB-o project_lamp_test_1\led.o --omf_browse project_lamp_test_1\led.crf --depend project_lamp_test_1\led.d)
 I (../Core/Inc/main.h)(0x6B2343E0)
 I (../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal.h)(0x6AFA8D95)
 I (../Core/Inc/stm32f1xx_hal_conf.h)(0x6B24FF6A)
@@ -815,10 +815,10 @@ I (../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_tim.h)(0x6AFA8D95)
 I (../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_tim_ex.h)(0x6AFA8D95)
 I (../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_uart.h)(0x6AFA8D95)
 I (..\bsp\led.h)(0x6B23A7FB)
-I (..\bsp\flash.h)(0x6B2B699A)
+I (..\bsp\flash.h)(0x6B307403)
 I (..\bsp\ccr.h)(0x6B234899)
 F (..\bsp\led.h)(0x6B23A7FB)()
-F (..\bsp\key.c)(0x6B2E3861)(--c99 -c --cpu Cortex-M3 -D__EVAL -D__MICROLIB -g -O3 --apcs=interwork --split_sections -I ../Core/Inc -I ../Drivers/STM32F1xx_HAL_Driver/Inc -I ../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32F1xx/Include -I ../Drivers/CMSIS/Include -I ../bsp -I ..\Gizwits-I.\RTE\_Project_Lamp_test_1-ID:\Keil5\ARM\PACK\ARM\CMSIS\5.0.1\CMSIS\Include-ID:\Keil5\ARM\PACK\Keil\STM32F1xx_DFP\2.4.0\Device\Include-D__UVISION_VERSION="524" -D_RTE_ -DSTM32F10X_MD -DUSE_HAL_DRIVER -DSTM32F103xB-o project_lamp_test_1\key.o --omf_browse project_lamp_test_1\key.crf --depend project_lamp_test_1\key.d)
+F (..\bsp\key.c)(0x6B306D5D)(--c99 -c --cpu Cortex-M3 -D__EVAL -D__MICROLIB -g -O3 --apcs=interwork --split_sections -I ../Core/Inc -I ../Drivers/STM32F1xx_HAL_Driver/Inc -I ../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32F1xx/Include -I ../Drivers/CMSIS/Include -I ../bsp -I ..\Gizwits-I.\RTE\_Project_Lamp_test_1-ID:\Keil5\ARM\PACK\ARM\CMSIS\5.0.1\CMSIS\Include-ID:\Keil5\ARM\PACK\Keil\STM32F1xx_DFP\2.4.0\Device\Include-D__UVISION_VERSION="524" -D_RTE_ -DSTM32F10X_MD -DUSE_HAL_DRIVER -DSTM32F103xB-o project_lamp_test_1\key.o --omf_browse project_lamp_test_1\key.crf --depend project_lamp_test_1\key.d)
 I (../Core/Inc/main.h)(0x6B2343E0)
 I (../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal.h)(0x6AFA8D95)
 I (../Core/Inc/stm32f1xx_hal_conf.h)(0x6B24FF6A)
@@ -852,12 +852,12 @@ I (../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_rtc_ex.h)(0x6AFA8D95)
 I (../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_tim.h)(0x6AFA8D95)
 I (../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_tim_ex.h)(0x6AFA8D95)
 I (../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_uart.h)(0x6AFA8D95)
-I (..\bsp\key.h)(0x6B2E3861)
+I (..\bsp\key.h)(0x6B306D59)
 I (..\bsp\led.h)(0x6B23A7FB)
-I (..\bsp\flash.h)(0x6B2B699A)
+I (..\bsp\flash.h)(0x6B307403)
 I (..\bsp\ADC.h)(0x6B2F42C4)
-F (..\bsp\key.h)(0x6B2E3861)()
-F (..\bsp\flash.c)(0x6B2B699A)(--c99 -c --cpu Cortex-M3 -D__EVAL -D__MICROLIB -g -O3 --apcs=interwork --split_sections -I ../Core/Inc -I ../Drivers/STM32F1xx_HAL_Driver/Inc -I ../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32F1xx/Include -I ../Drivers/CMSIS/Include -I ../bsp -I ..\Gizwits-I.\RTE\_Project_Lamp_test_1-ID:\Keil5\ARM\PACK\ARM\CMSIS\5.0.1\CMSIS\Include-ID:\Keil5\ARM\PACK\Keil\STM32F1xx_DFP\2.4.0\Device\Include-D__UVISION_VERSION="524" -D_RTE_ -DSTM32F10X_MD -DUSE_HAL_DRIVER -DSTM32F103xB-o project_lamp_test_1\flash.o --omf_browse project_lamp_test_1\flash.crf --depend project_lamp_test_1\flash.d)
+F (..\bsp\key.h)(0x6B306D59)()
+F (..\bsp\flash.c)(0x6B309711)(--c99 -c --cpu Cortex-M3 -D__EVAL -D__MICROLIB -g -O3 --apcs=interwork --split_sections -I ../Core/Inc -I ../Drivers/STM32F1xx_HAL_Driver/Inc -I ../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32F1xx/Include -I ../Drivers/CMSIS/Include -I ../bsp -I ..\Gizwits-I.\RTE\_Project_Lamp_test_1-ID:\Keil5\ARM\PACK\ARM\CMSIS\5.0.1\CMSIS\Include-ID:\Keil5\ARM\PACK\Keil\STM32F1xx_DFP\2.4.0\Device\Include-D__UVISION_VERSION="524" -D_RTE_ -DSTM32F10X_MD -DUSE_HAL_DRIVER -DSTM32F103xB-o project_lamp_test_1\flash.o --omf_browse project_lamp_test_1\flash.crf --depend project_lamp_test_1\flash.d)
 I (../Core/Inc/main.h)(0x6B2343E0)
 I (../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal.h)(0x6AFA8D95)
 I (../Core/Inc/stm32f1xx_hal_conf.h)(0x6B24FF6A)
@@ -891,8 +891,8 @@ I (../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_rtc_ex.h)(0x6AFA8D95)
 I (../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_tim.h)(0x6AFA8D95)
 I (../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_tim_ex.h)(0x6AFA8D95)
 I (../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_uart.h)(0x6AFA8D95)
-I (..\bsp\flash.h)(0x6B2B699A)
-F (..\bsp\flash.h)(0x6B2B699A)()
+I (..\bsp\flash.h)(0x6B307403)
+F (..\bsp\flash.h)(0x6B307403)()
 F (..\bsp\ccr.c)(0x6B23AC81)(--c99 -c --cpu Cortex-M3 -D__EVAL -D__MICROLIB -g -O3 --apcs=interwork --split_sections -I ../Core/Inc -I ../Drivers/STM32F1xx_HAL_Driver/Inc -I ../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32F1xx/Include -I ../Drivers/CMSIS/Include -I ../bsp -I ..\Gizwits-I.\RTE\_Project_Lamp_test_1-ID:\Keil5\ARM\PACK\ARM\CMSIS\5.0.1\CMSIS\Include-ID:\Keil5\ARM\PACK\Keil\STM32F1xx_DFP\2.4.0\Device\Include-D__UVISION_VERSION="524" -D_RTE_ -DSTM32F10X_MD -DUSE_HAL_DRIVER -DSTM32F103xB-o project_lamp_test_1\ccr.o --omf_browse project_lamp_test_1\ccr.crf --depend project_lamp_test_1\ccr.d)
 I (../Core/Inc/main.h)(0x6B2343E0)
 I (../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal.h)(0x6AFA8D95)
@@ -1001,7 +1001,7 @@ I (../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_tim_ex.h)(0x6AFA8D95)
 I (../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_uart.h)(0x6AFA8D95)
 I (..\bsp\dht11.h)(0x6B25DB76)
 F (..\bsp\dht11.h)(0x6B25DB76)()
-F (..\bsp\voice.c)(0x6B2F6FBB)(--c99 -c --cpu Cortex-M3 -D__EVAL -D__MICROLIB -g -O3 --apcs=interwork --split_sections -I ../Core/Inc -I ../Drivers/STM32F1xx_HAL_Driver/Inc -I ../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32F1xx/Include -I ../Drivers/CMSIS/Include -I ../bsp -I ..\Gizwits-I.\RTE\_Project_Lamp_test_1-ID:\Keil5\ARM\PACK\ARM\CMSIS\5.0.1\CMSIS\Include-ID:\Keil5\ARM\PACK\Keil\STM32F1xx_DFP\2.4.0\Device\Include-D__UVISION_VERSION="524" -D_RTE_ -DSTM32F10X_MD -DUSE_HAL_DRIVER -DSTM32F103xB-o project_lamp_test_1\voice.o --omf_browse project_lamp_test_1\voice.crf --depend project_lamp_test_1\voice.d)
+F (..\bsp\voice.c)(0x6B309711)(--c99 -c --cpu Cortex-M3 -D__EVAL -D__MICROLIB -g -O3 --apcs=interwork --split_sections -I ../Core/Inc -I ../Drivers/STM32F1xx_HAL_Driver/Inc -I ../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32F1xx/Include -I ../Drivers/CMSIS/Include -I ../bsp -I ..\Gizwits-I.\RTE\_Project_Lamp_test_1-ID:\Keil5\ARM\PACK\ARM\CMSIS\5.0.1\CMSIS\Include-ID:\Keil5\ARM\PACK\Keil\STM32F1xx_DFP\2.4.0\Device\Include-D__UVISION_VERSION="524" -D_RTE_ -DSTM32F10X_MD -DUSE_HAL_DRIVER -DSTM32F103xB-o project_lamp_test_1\voice.o --omf_browse project_lamp_test_1\voice.crf --depend project_lamp_test_1\voice.d)
 I (../Core/Inc/main.h)(0x6B2343E0)
 I (../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal.h)(0x6AFA8D95)
 I (../Core/Inc/stm32f1xx_hal_conf.h)(0x6B24FF6A)
@@ -1037,7 +1037,7 @@ I (../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_tim_ex.h)(0x6AFA8D95)
 I (../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_uart.h)(0x6AFA8D95)
 I (..\bsp\voice.h)(0x6B2F6FBB)
 I (..\bsp\led.h)(0x6B23A7FB)
-I (..\bsp\flash.h)(0x6B2B699A)
+I (..\bsp\flash.h)(0x6B307403)
 F (..\bsp\voice.h)(0x6B2F6FBB)()
 F (..\bsp\bluetooth.c)(0x6B2C9C82)(--c99 -c --cpu Cortex-M3 -D__EVAL -D__MICROLIB -g -O3 --apcs=interwork --split_sections -I ../Core/Inc -I ../Drivers/STM32F1xx_HAL_Driver/Inc -I ../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32F1xx/Include -I ../Drivers/CMSIS/Include -I ../bsp -I ..\Gizwits-I.\RTE\_Project_Lamp_test_1-ID:\Keil5\ARM\PACK\ARM\CMSIS\5.0.1\CMSIS\Include-ID:\Keil5\ARM\PACK\Keil\STM32F1xx_DFP\2.4.0\Device\Include-D__UVISION_VERSION="524" -D_RTE_ -DSTM32F10X_MD -DUSE_HAL_DRIVER -DSTM32F103xB-o project_lamp_test_1\bluetooth.o --omf_browse project_lamp_test_1\bluetooth.crf --depend project_lamp_test_1\bluetooth.d)
 I (../Core/Inc/main.h)(0x6B2343E0)
@@ -1075,9 +1075,9 @@ I (../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_tim_ex.h)(0x6AFA8D95)
 I (../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_uart.h)(0x6AFA8D95)
 I (..\bsp\bluetooth.h)(0x6B2C9BAE)
 I (..\bsp\led.h)(0x6B23A7FB)
-I (..\bsp\flash.h)(0x6B2B699A)
+I (..\bsp\flash.h)(0x6B307403)
 F (..\bsp\bluetooth.h)(0x6B2C9BAE)()
-F (..\bsp\uart.c)(0x6B2F6945)(--c99 -c --cpu Cortex-M3 -D__EVAL -D__MICROLIB -g -O3 --apcs=interwork --split_sections -I ../Core/Inc -I ../Drivers/STM32F1xx_HAL_Driver/Inc -I ../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32F1xx/Include -I ../Drivers/CMSIS/Include -I ../bsp -I ..\Gizwits-I.\RTE\_Project_Lamp_test_1-ID:\Keil5\ARM\PACK\ARM\CMSIS\5.0.1\CMSIS\Include-ID:\Keil5\ARM\PACK\Keil\STM32F1xx_DFP\2.4.0\Device\Include-D__UVISION_VERSION="524" -D_RTE_ -DSTM32F10X_MD -DUSE_HAL_DRIVER -DSTM32F103xB-o project_lamp_test_1\uart.o --omf_browse project_lamp_test_1\uart.crf --depend project_lamp_test_1\uart.d)
+F (..\bsp\uart.c)(0x6B309711)(--c99 -c --cpu Cortex-M3 -D__EVAL -D__MICROLIB -g -O3 --apcs=interwork --split_sections -I ../Core/Inc -I ../Drivers/STM32F1xx_HAL_Driver/Inc -I ../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32F1xx/Include -I ../Drivers/CMSIS/Include -I ../bsp -I ..\Gizwits-I.\RTE\_Project_Lamp_test_1-ID:\Keil5\ARM\PACK\ARM\CMSIS\5.0.1\CMSIS\Include-ID:\Keil5\ARM\PACK\Keil\STM32F1xx_DFP\2.4.0\Device\Include-D__UVISION_VERSION="524" -D_RTE_ -DSTM32F10X_MD -DUSE_HAL_DRIVER -DSTM32F103xB-o project_lamp_test_1\uart.o --omf_browse project_lamp_test_1\uart.crf --depend project_lamp_test_1\uart.d)
 I (../Core/Inc/main.h)(0x6B2343E0)
 I (../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal.h)(0x6AFA8D95)
 I (../Core/Inc/stm32f1xx_hal_conf.h)(0x6B24FF6A)
@@ -1111,7 +1111,7 @@ I (../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_rtc_ex.h)(0x6AFA8D95)
 I (../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_tim.h)(0x6AFA8D95)
 I (../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_tim_ex.h)(0x6AFA8D95)
 I (../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_uart.h)(0x6AFA8D95)
-I (..\bsp\uart.h)(0x6B274F26)
+I (..\bsp\uart.h)(0x6B3062FD)
 I (..\bsp\voice.h)(0x6B2F6FBB)
 I (..\bsp\led.h)(0x6B23A7FB)
 I (..\bsp\bluetooth.h)(0x6B2C9BAE)
@@ -1124,8 +1124,8 @@ I (D:\Keil5\ARM\ARMCC\include\string.h)(0x588B8344)
 I (..\Gizwits\common.h)(0x6B2F06B1)
 I (D:\Keil5\ARM\ARMCC\include\ctype.h)(0x588B8344)
 I (..\Gizwits\gagent_md5.h)(0x6B2F06B1)
-F (..\bsp\uart.h)(0x6B274F26)()
-F (..\bsp\oled.c)(0x6B2E3861)(--c99 -c --cpu Cortex-M3 -D__EVAL -D__MICROLIB -g -O3 --apcs=interwork --split_sections -I ../Core/Inc -I ../Drivers/STM32F1xx_HAL_Driver/Inc -I ../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32F1xx/Include -I ../Drivers/CMSIS/Include -I ../bsp -I ..\Gizwits-I.\RTE\_Project_Lamp_test_1-ID:\Keil5\ARM\PACK\ARM\CMSIS\5.0.1\CMSIS\Include-ID:\Keil5\ARM\PACK\Keil\STM32F1xx_DFP\2.4.0\Device\Include-D__UVISION_VERSION="524" -D_RTE_ -DSTM32F10X_MD -DUSE_HAL_DRIVER -DSTM32F103xB-o project_lamp_test_1\oled.o --omf_browse project_lamp_test_1\oled.crf --depend project_lamp_test_1\oled.d)
+F (..\bsp\uart.h)(0x6B3062FD)()
+F (..\bsp\oled.c)(0x6B309711)(--c99 -c --cpu Cortex-M3 -D__EVAL -D__MICROLIB -g -O3 --apcs=interwork --split_sections -I ../Core/Inc -I ../Drivers/STM32F1xx_HAL_Driver/Inc -I ../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32F1xx/Include -I ../Drivers/CMSIS/Include -I ../bsp -I ..\Gizwits-I.\RTE\_Project_Lamp_test_1-ID:\Keil5\ARM\PACK\ARM\CMSIS\5.0.1\CMSIS\Include-ID:\Keil5\ARM\PACK\Keil\STM32F1xx_DFP\2.4.0\Device\Include-D__UVISION_VERSION="524" -D_RTE_ -DSTM32F10X_MD -DUSE_HAL_DRIVER -DSTM32F103xB-o project_lamp_test_1\oled.o --omf_browse project_lamp_test_1\oled.crf --depend project_lamp_test_1\oled.d)
 I (../Core/Inc/main.h)(0x6B2343E0)
 I (../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal.h)(0x6AFA8D95)
 I (../Core/Inc/stm32f1xx_hal_conf.h)(0x6B24FF6A)
@@ -1160,13 +1160,13 @@ I (../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_tim.h)(0x6AFA8D95)
 I (../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_tim_ex.h)(0x6AFA8D95)
 I (../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_uart.h)(0x6AFA8D95)
 I (D:\Keil5\ARM\ARMCC\include\stdio.h)(0x588B8344)
-I (..\bsp\oled.h)(0x6B2E32C9)
+I (..\bsp\oled.h)(0x6B307403)
 I (..\bsp\oledfont.h)(0x6B2D1908)
 I (..\bsp\led.h)(0x6B23A7FB)
 I (..\bsp\dht11.h)(0x6B25DB76)
 I (..\bsp\ADC.h)(0x6B2F42C4)
-I (..\bsp\key.h)(0x6B2E3861)
-F (..\bsp\oled.h)(0x6B2E32C9)()
+I (..\bsp\key.h)(0x6B306D59)
+F (..\bsp\oled.h)(0x6B307403)()
 F (..\bsp\oledfont.h)(0x6B2D1908)()
 F (D:\Gizwits\MCU_STM32F103C8x_source\Hal\hal_flash.c)(0x6B2F06B1)(--c99 -c --cpu Cortex-M3 -D__EVAL -D__MICROLIB -g -O3 --apcs=interwork --split_sections -I ../Core/Inc -I ../Drivers/STM32F1xx_HAL_Driver/Inc -I ../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32F1xx/Include -I ../Drivers/CMSIS/Include -I ../bsp -I ..\Gizwits-I.\RTE\_Project_Lamp_test_1-ID:\Keil5\ARM\PACK\ARM\CMSIS\5.0.1\CMSIS\Include-ID:\Keil5\ARM\PACK\Keil\STM32F1xx_DFP\2.4.0\Device\Include-D__UVISION_VERSION="524" -D_RTE_ -DSTM32F10X_MD -DUSE_HAL_DRIVER -DSTM32F103xB-o project_lamp_test_1\hal_flash.o --omf_browse project_lamp_test_1\hal_flash.crf --depend project_lamp_test_1\hal_flash.d)
 I (D:\Gizwits\MCU_STM32F103C8x_source\Hal\hal_flash.h)(0x6B2F06B1)

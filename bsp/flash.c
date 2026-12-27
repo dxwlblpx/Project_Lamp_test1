@@ -23,7 +23,7 @@ void Flash_SaveState(uint8_t power, uint8_t color, uint8_t brightness)
     // 2. 如果整页写满了，擦除整页，从页首重新写
     if (addr >= PARAM_PAGE_ADDR + PARAM_PAGE_SIZE) {
          Flash_ClearParamPage();
-		 addr =PARAM_PAGE_ADDR;
+		 addr =PARAM_PAGE_ADDR;         //擦完从首地址开始写
 		
 	}
 	    // 3. 写入 4 字节（按半字写两次，或按字写一次，取决于 HAL 函数）
@@ -39,7 +39,7 @@ void Flash_SaveState(uint8_t power, uint8_t color, uint8_t brightness)
 
 
 
-//上电时用掉点前的状态去初始化
+//上电时用掉电前的状态去初始化
 
 uint8_t Flash_LoadState(uint8_t *power, uint8_t *color, uint8_t *brightness)
 {

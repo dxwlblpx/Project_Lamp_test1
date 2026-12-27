@@ -65,6 +65,8 @@ UART_HandleTypeDef huart3;
 /* USER CODE BEGIN PV */
 RTC_TimeTypeDef time_data;
 uint8_t temp,humi;
+uint8_t blink_flag = 1;
+
 extern uint8_t aRxBuffer;
 /* USER CODE END PV */
 
@@ -160,13 +162,15 @@ adc_base = adc_read_avg();
 uint32_t tick_10ms = 0;
 uint32_t tick_200ms = 0;
 uint32_t dht_tick = 0;
+//uint8_t blink_flag = 1;       //函数外的非static变量才可以通过extern被外部引用
+uint32_t blink_tick = 0;
 
 //Flash_ClearParamPage();
 Light_init(& Light_general);
 Light_Response(& Light_general);
 
-HAL_UART_Receive_IT(&huart1,& bluetooth_tx, 1);
-HAL_UART_Receive_IT(&huart2, &aRxBuffer, 1);
+HAL_UART_Receive_IT(&huart1,&bluetooth_tx, 1);
+HAL_UART_Receive_IT(&huart2,&aRxBuffer, 1);
 HAL_UART_Receive_IT(&huart3,&voice_tx,1);  //单次执行
 
   /* USER CODE END 2 */
